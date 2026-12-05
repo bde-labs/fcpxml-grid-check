@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Run the offline tests. Writes no file (python3 -B), needs no network.
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest -v tests.test_fcpxml_grid_check tests.test_console_script
+set +e
+python3 -B -m fcpxml_grid_check > /dev/null 2>&1
+code=$?
+set -e
+if [ "$code" -ne 2 ]; then
+  echo "expected exit 2 for a run with no file, got $code" >&2
+  exit 1
+fi
+echo "check: all tests passed and the CLI exits 2 on a usage error"
