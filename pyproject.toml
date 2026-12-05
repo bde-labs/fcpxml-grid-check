@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fcpxml-grid-check"
+version = "0.1.0"
+description = "Check Final Cut Pro XML timeline times against the sequence frame grid."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+keywords = ["fcpxml", "final-cut", "timeline", "frame", "xml", "video", "lint", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+fcpxml-grid-check = "fcpxml_grid_check.cli:main_cli"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/fcpxml-grid-check"
+Repository = "https://github.com/bde-labs/fcpxml-grid-check"
+Issues = "https://github.com/bde-labs/fcpxml-grid-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["fcpxml_grid_check*"]

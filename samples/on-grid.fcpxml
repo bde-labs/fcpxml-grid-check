@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+<resources>
+<format id="r1" frameDuration="1/30s" width="1920" height="1080"/>
+<asset id="r2" name="EXAMPLE CLIP" start="0s" duration="60s"/>
+</resources>
+<library><event name="EXAMPLE EVENT"><project name="EXAMPLE PROJECT">
+<sequence format="r1" tcStart="0s" duration="10s">
+<spine>
+<asset-clip ref="r2" offset="0s" start="0s" duration="3s"/>
+<transition offset="5/2s" duration="1s"/>
+<gap offset="3s" duration="2s"/>
+<asset-clip ref="r2" offset="5s" start="10s" duration="5s"/>
+</spine>
+</sequence>
+</project></event></library>
+</fcpxml>
